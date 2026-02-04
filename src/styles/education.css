@@ -3,6 +3,7 @@
   background: #ffffff;
 }
 
+/* WRAPPER */
 .education-wrapper {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -10,7 +11,7 @@
   align-items: flex-start;
 }
 
-/* LEFT */
+/* ================= LEFT ================= */
 .education-left h2 {
   font-size: 42px;
   margin-bottom: 20px;
@@ -22,7 +23,7 @@
   max-width: 360px;
 }
 
-/* RIGHT */
+/* ================= RIGHT ================= */
 .education-right {
   display: flex;
   flex-direction: column;
@@ -30,16 +31,17 @@
 }
 
 .edu-item {
-  position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 24px;
   align-items: flex-start;
 }
 
+/* ICON */
 .edu-icon {
   width: 44px;
   height: 44px;
+  min-width: 44px; /* prevents shrink on mobile */
   border-radius: 14px;
   background: #eef2ff;
   color: #1e3a8a;
@@ -50,6 +52,7 @@
   margin-top: 6px;
 }
 
+/* CONTENT */
 .edu-content h3 {
   font-size: 18px;
   margin-bottom: 4px;
@@ -67,6 +70,7 @@
   line-height: 1.6;
 }
 
+/* SEPARATOR */
 .edu-line {
   display: inline-block;
   width: 1px;
@@ -76,6 +80,7 @@
   transform: translateY(2px);
 }
 
+/* TIME BADGE */
 .edu-time {
   background: #eef2ff;
   color: #1e3a8a;
@@ -86,20 +91,71 @@
   height: fit-content;
 }
 
-/* RESPONSIVE */
+/* ================= TABLET (≤1024px) ================= */
 @media (max-width: 1024px) {
+  .education {
+    padding: 100px 6%;
+  }
+
   .education-wrapper {
     grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .education-left p {
+    max-width: 100%;
+  }
+
+  .education-left h2 {
+    font-size: 36px;
   }
 }
 
+/* ================= MOBILE (≤640px) ================= */
 @media (max-width: 640px) {
+  .education {
+    padding: 80px 6%;
+  }
+
+  .education-left h2 {
+    font-size: 28px;
+  }
+
+  .education-left p {
+    font-size: 14px;
+  }
+
+  .education-right {
+    gap: 36px;
+  }
+
   .edu-item {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .edu-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    margin-top: 0;
+  }
+
+  .edu-content h3 {
+    font-size: 16px;
+  }
+
+  .edu-content h4 {
+    font-size: 14px;
+  }
+
+  .edu-meta {
+    font-size: 13px;
   }
 
   .edu-time {
+    font-size: 12px;
+    padding: 5px 12px;
     width: fit-content;
   }
 }

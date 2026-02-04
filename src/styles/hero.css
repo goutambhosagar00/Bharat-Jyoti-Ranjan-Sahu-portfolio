@@ -1,12 +1,13 @@
 .hero {
-  
   display: flex;
   align-items: center;
   gap: 100px;
   padding: 70px 10%;
   animation: fadeUp 0.9s ease;
+  overflow-x: hidden; /* safety */
 }
 
+/* ================= LEFT ================= */
 .hero-left {
   max-width: 900px;
 }
@@ -24,6 +25,7 @@
 .hero-left h1 {
   font-size: 52px;
   margin-bottom: 10px;
+  line-height: 1.2;
 }
 
 .hero-left h1 span {
@@ -35,12 +37,21 @@
   font-weight: 400;
   color: #334155;
   margin-bottom: 16px;
+  line-height: 1.5;
 }
 
 .hero-left p {
   color: #475569;
   line-height: 1.7;
   margin-bottom: 30px;
+  max-width: 620px;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .hero-buttons button {
@@ -48,8 +59,7 @@
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  margin-right: 12px;
-  transition: 0.3s;
+  transition: transform 0.3s ease;
 }
 
 .primary-btn {
@@ -66,10 +76,12 @@
   transform: translateY(-3px);
 }
 
+/* STATS */
 .hero-stats {
   display: flex;
   gap: 40px;
   margin-top: 40px;
+  flex-wrap: wrap;
 }
 
 .hero-stats h2 {
@@ -82,15 +94,18 @@
   color: #64748b;
 }
 
+/* ================= RIGHT ================= */
 .hero-right {
   position: relative;
 }
 
 .hero-right img {
   width: 350px;
+  max-width: 100%;
   border-radius: 24px;
 }
 
+/* FLOATING CARD */
 .floating-card {
   position: absolute;
   bottom: 20px;
@@ -102,7 +117,7 @@
   font-size: 13px;
 }
 
-/* ANIMATION */
+/* ================= ANIMATION ================= */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -114,10 +129,50 @@
   }
 }
 
-@media (max-width: 900px) {
+/* ================= TABLET (≤1024px) ================= */
+@media (max-width: 1024px) {
+  .hero {
+    gap: 60px;
+    padding: 80px 6%;
+  }
+
+  .hero-left h1 {
+    font-size: 44px;
+  }
+}
+
+/* ================= MOBILE (≤640px) ================= */
+@media (max-width: 640px) {
   .hero {
     flex-direction: column;
     text-align: center;
+    gap: 40px;
+    padding: 70px 6%;
+  }
+
+  .hero-left h1 {
+    font-size: 32px;
+  }
+
+  .hero-left h1 span {
+    font-size: 18px;
+  }
+
+  .hero-left h3 {
+    font-size: 15px;
+  }
+
+  .hero-left p {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+    gap: 24px;
   }
 
   .hero-right img {
@@ -127,9 +182,5 @@
   .floating-card {
     left: 50%;
     transform: translateX(-50%);
-  }
-
-  .hero-stats {
-    justify-content: center;
   }
 }

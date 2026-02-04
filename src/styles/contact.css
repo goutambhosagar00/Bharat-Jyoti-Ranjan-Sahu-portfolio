@@ -4,6 +4,7 @@
   color: white;
 }
 
+/* WRAPPER */
 .contact-wrapper {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -11,7 +12,7 @@
   align-items: center;
 }
 
-/* LEFT */
+/* ================= LEFT ================= */
 .contact-badge {
   display: inline-block;
   background: #1e3a8a;
@@ -50,6 +51,7 @@
 .icon {
   width: 40px;
   height: 40px;
+  min-width: 40px; /* prevents shrinking on mobile */
   background: rgba(255,255,255,0.08);
   border-radius: 12px;
   display: flex;
@@ -66,11 +68,14 @@
   display: block;
   margin-top: 4px;
   font-size: 14px;
+  line-height: 1.4;
 }
 
+/* SOCIALS */
 .socials {
   display: flex;
   gap: 14px;
+  flex-wrap: wrap;
 }
 
 .socials a {
@@ -86,7 +91,7 @@
   font-weight: 600;
 }
 
-/* FORM */
+/* ================= FORM ================= */
 .contact-form {
   background: white;
   color: #0f172a;
@@ -117,6 +122,10 @@ form textarea {
   font-size: 14px;
 }
 
+form textarea {
+  resize: vertical; /* mobile-friendly */
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -132,30 +141,62 @@ form button {
   color: white;
   font-size: 15px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background 0.3s ease;
 }
 
 form button:hover {
   background: #1d4ed8;
 }
 
-/* RESPONSIVE */
+/* ================= TABLET (≤1024px) ================= */
 @media (max-width: 1024px) {
+  .contact {
+    padding: 100px 6%;
+  }
+
   .contact-wrapper {
     grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .contact-left p {
+    max-width: 100%;
   }
 }
 
+/* ================= MOBILE (≤640px) ================= */
 @media (max-width: 640px) {
   .contact {
-    padding: 90px 6%;
+    padding: 80px 6%;
   }
 
   .contact-left h2 {
-    font-size: 32px;
+    font-size: 28px;
+  }
+
+  .contact-left p {
+    font-size: 14px;
+  }
+
+  .contact-form {
+    padding: 24px;
+  }
+
+  .contact-form h3 {
+    font-size: 18px;
   }
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  form input,
+  form select,
+  form textarea {
+    font-size: 13px;
+  }
+
+  .socials {
+    justify-content: center;
   }
 }

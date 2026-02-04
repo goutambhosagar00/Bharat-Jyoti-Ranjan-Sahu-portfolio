@@ -1,8 +1,10 @@
 .about {
   padding: 120px 8%;
   background: #f8fafc;
+  animation: fadeUp 0.8s ease;
 }
 
+/* WRAPPER */
 .about-wrapper {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -34,7 +36,7 @@
   max-width: 560px;
 }
 
-/* RIGHT */
+/* RIGHT CARD */
 .about-right {
   background: white;
   padding: 36px;
@@ -47,8 +49,11 @@
   margin-bottom: 24px;
 }
 
+/* HIGHLIGHTS */
 .highlights {
   list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .highlights li {
@@ -67,6 +72,7 @@
   color: #1e3a8a;
   width: 40px;
   height: 40px;
+  min-width: 40px; /* prevents shrink on mobile */
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -83,13 +89,76 @@
   font-size: 14px;
   color: #64748b;
   margin-top: 4px;
+  line-height: 1.6;
+}
+
+/* ========================= */
+/* 📲 TABLET (≤1024px) */
+/* ========================= */
+@media (max-width: 1024px) {
+  .about {
+    padding: 100px 6%;
+  }
+
+  .about-wrapper {
+    gap: 60px;
+  }
+
+  .about-left h2 {
+    font-size: 36px;
+  }
+}
+
+/* ========================= */
+/* 📱 MOBILE (≤640px) */
+/* ========================= */
+@media (max-width: 640px) {
+  .about {
+    padding: 80px 6%;
+  }
+
+  .about-wrapper {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-left h2 {
+    font-size: 28px;
+  }
+
+  .about-left p {
+    font-size: 14px;
+  }
+
+  .about-right {
+    padding: 24px;
+  }
+
+  .about-right h3 {
+    font-size: 18px;
+  }
+
+  .highlights li {
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .highlights strong {
+    font-size: 14px;
+  }
+
+  .highlights p {
+    font-size: 13px;
+  }
 }
 
 /* ANIMATION */
-.about {
-  animation: fadeUp 0.8s ease;
-}
-
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -98,20 +167,5 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  .about-wrapper {
-    grid-template-columns: 1fr;
-  }
-
-  .about-left h2 {
-    font-size: 34px;
-  }
-
-  .about-right {
-    margin-top: 40px;
   }
 }

@@ -3,13 +3,15 @@
   background: #ffffff;
 }
 
+/* WRAPPER */
 .experience-wrapper {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 80px;
+  align-items: flex-start;
 }
 
-/* LEFT */
+/* ================= LEFT ================= */
 .experience-left h2 {
   font-size: 42px;
   line-height: 1.2;
@@ -30,12 +32,13 @@
   text-decoration: none;
 }
 
-/* RIGHT */
+/* ================= RIGHT (TIMELINE) ================= */
 .timeline {
   position: relative;
   padding-left: 40px;
 }
 
+/* vertical line */
 .timeline::before {
   content: "";
   position: absolute;
@@ -55,16 +58,19 @@
   margin-bottom: 60px;
 }
 
+/* DOT */
 .dot {
   width: 14px;
   height: 14px;
+  min-width: 14px; /* prevents shrink on mobile */
   border-radius: 50%;
-  background: white;
+  background: #ffffff;
   border: 3px solid #1e3a8a;
   margin-top: 6px;
   z-index: 2;
 }
 
+/* CONTENT */
 .content h3 {
   margin-bottom: 6px;
   font-size: 18px;
@@ -84,6 +90,7 @@
   max-width: 520px;
 }
 
+/* TIME BADGE */
 .time {
   background: #eef2ff;
   color: #1e3a8a;
@@ -94,24 +101,73 @@
   height: fit-content;
 }
 
-/* RESPONSIVE */
+/* ================= TABLET (≤1024px) ================= */
 @media (max-width: 1024px) {
+  .experience {
+    padding: 100px 6%;
+  }
+
   .experience-wrapper {
     grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .experience-left h2 {
+    font-size: 36px;
+  }
+
+  .experience-left p {
+    max-width: 100%;
   }
 
   .timeline {
-    padding-left: 24px;
+    padding-left: 28px;
   }
 }
 
+/* ================= MOBILE (≤640px) ================= */
 @media (max-width: 640px) {
+  .experience {
+    padding: 80px 6%;
+  }
+
+  .experience-left h2 {
+    font-size: 28px;
+  }
+
+  .experience-left p {
+    font-size: 14px;
+  }
+
+  .timeline {
+    padding-left: 22px;
+  }
+
   .timeline-item {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .dot {
+    margin-top: 0;
+  }
+
+  .content h3 {
+    font-size: 16px;
+  }
+
+  .place {
+    font-size: 13px;
+  }
+
+  .content p {
+    font-size: 13px;
   }
 
   .time {
+    font-size: 12px;
+    padding: 5px 12px;
     width: fit-content;
   }
 }
